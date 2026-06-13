@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Noir Brew — Premium artisan café. Single-origin beans, hand-crafted brews, and a space worth lingering in." />
+  <title>Noir Brew — Premium Artisan Café</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet" />
+
+  <!-- External CSS (Removed for standalone functionality, styles inlined below) -->
+  <!-- <link rel="stylesheet" href="css/style.css" /> -->
+
+  <!-- Internal CSS (Page-specific styles + Animation Keyframes) -->
+  <style>
+    /* ── CSS VARIABLES (Essential for the animation to work) ── */
+    :root {
+      --gold: #c9973a;
+      --gold-light: #e8c060;
+      --cream: #f5e6c8;
+      --deep-roast: #0d0600;
+      --roast: #2d1200; /* Used for bean details */
+      --roast-dark: #1a0a00;
+      --text-muted: rgba(245,230,200,0.6);
+      --text-dim: rgba(245,230,200,0.4);
+      --border-gold: rgba(201,151,58,0.3);
+      --border-gold-hover: rgba(201,151,58,0.8);
+      --radius-sm: 6px;
+      --card-bg: rgba(45,18,0,0.5);
+      --copper: #b86526;
+    }
+
+    /* ── GLOBAL RESET & BASE (Fallback) ── */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--deep-roast);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+    a { text-decoration:none; transition:0.3s; color:inherit; }
+    ul { list-style:none; }
+    
+    /* Simple Button Styles (Fallback) */
+    .btn { display:inline-block; padding:0.9rem 2rem; border-radius:50px; font-weight:600; text-align:center; border:none; cursor:pointer; transition:0.3s; font-size:0.95rem; }
+    .btn-primary { background:var(--gold); color:var(--deep-roast); }
+    .btn-primary:hover { background:var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost { border:1px solid var(--border-gold); color:var(--cream); }
+    .btn-ghost:hover { border-color:var(--gold); background:rgba(201,151,58,0.05); }
+    .btn-outline-gold { border:1px solid var(--gold); color:var(--gold); background:transparent; }
+    .btn-outline-gold:hover { background:var(--gold); color:var(--deep-roast); }
+
+    /* ── ANIMATION KEYFRAMES (The Core Fix) ── */
+    
+    /* 1. Main Cup Floating & Rotating */
+    @keyframes floatRotate {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(1deg); }
+    }
+
+    /* 2. Steam Rising */
+    @keyframes riseUp {
+      0% { transform: translateY(0) scaleY(1); opacity: 0; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-40px) scaleY(1.5); opacity: 0; }
+    }
+
+    /* 3. Bean Orbiting */
+    @keyframes orbitBean {
+      0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+    }
+
+    /* 4. Ring Pulsing */
+    @keyframes pulseRing {
+      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0; }
+    }
+
+    /* 5. Subtle Fade Up for Text */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 68% 50%, rgba(201,151,58,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 18% 80%, rgba(184,98,26,0.06) 0%, transparent 60%);
+      z-index: 1;
+    }
+    .hero-left { position: relative; z-index: 2; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 6vw, 5.8rem);
+      font-weight: 900;
+      line-height: 1.02;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); display: block; }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(245,230,200,0.6);
+      margin: 1.5rem 0 2.5rem;
+      max-width: 400px;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem; left: 3rem;
+      display: flex; align-items: center; gap: 0.75rem;
+      color: rgba(245,230,200,0.35);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeUp 1s 1.5s both;
+      z-index: 2;
+    }
+    .scroll-hint::before {
+      content: '';
+      width: 1.5rem; height: 1px;
+      background: rgba(245,230,200,0.35);
+    }
+
+    /* ── 3D CUP STAGE ── */
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+      height: 500px; /* Ensure height for orbiting beans */
+    }
+    .cup-stage {
+      position: relative;
+      width: 340px;
+      height: 440px;
+      animation: floatRotate 7s ease-in-out infinite;
+    }
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,151,58,0.18);
+      animation: pulseRing 4s ease-in-out infinite;
+      top: 50%; left: 50%; /* Centering fix */
+    }
+    .ring:nth-child(1) { width:280px;height:280px;transform:translate(-50%,-50%);animation-delay:0s }
+    .ring:nth-child(2) { width:360px;height:360px;transform:translate(-50%,-50%);animation-delay:0.8s;border-color:rgba(201,151,58,0.1) }
+    .ring:nth-child(3) { width:440px;height:440px;transform:translate(-50%,-50%);animation-delay:1.6s;border-color:rgba(201,151,58,0.06) }
+    .steam-line {
+      position: absolute;
+      width: 3px; border-radius: 2px;
+      background: linear-gradient(to top, transparent, rgba(245,230,200,0.5), transparent);
+      animation: riseUp 2.5s ease-in-out infinite;
+      top: 22%;
+    }
+    .steam-line:nth-child(4) { left: 38%; height:50px; animation-delay:0s }
+    .steam-line:nth-child(5) { left: 52%; height:70px; animation-delay:0.6s }
+    .steam-line:nth-child(6) { left: 66%; height:45px; animation-delay:1.2s }
+    .bean {
+      position: absolute;
+      width: 18px; height: 11px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(201,151,58,0.5);
+      animation: orbitBean 8s linear infinite;
+      top: 50%; left: 50%; /* Center for rotation */
+    }
+    .bean::after {
+      content:''; position:absolute;
+      top:50%;left:50%;transform:translate(-50%,-50%);
+      width:60%;height:2px;
+      background:var(--roast-dark);border-radius:2px;
+    }
+    /* Offset beans to start position */
+    .bean:nth-child(7)  { animation-delay:0s; }
+    .bean:nth-child(8)  { animation-delay:-2.5s; }
+    .bean:nth-child(9)  { animation-delay:-5s; }
+
+    /* ── SERVICES ROW ── */
+    .section { padding: 6rem 3rem; position: relative; }
+    .section-header { text-align: center; margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .eyebrow { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 1rem; display: block; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--cream); margin-bottom: 0.5rem; }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-subtitle { color: var(--text-muted); line-height: 1.6; }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      perspective: 1200px;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      padding: 2.2rem;
+      cursor: default;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s, border-color 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content:'';
+      position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(201,151,58,0.07),transparent);
+      opacity:0;transition:opacity 0.4s;
+    }
+    .service-card:hover {
+      transform: translateY(-14px) rotateX(8deg) rotateY(-4deg);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.65), 0 0 40px rgba(201,151,58,0.14);
+      border-color: var(--border-gold-hover);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon { font-size:2.8rem; margin-bottom:1.2rem; display:block; }
+    .service-cat {
+      font-size:0.68rem; font-weight:600; letter-spacing:0.25em;
+      text-transform:uppercase; color:var(--gold); margin-bottom:0.45rem;
+    }
+    .service-name {
+      font-family:'Playfair Display',serif;
+      font-size:1.35rem; font-weight:700; color:var(--cream);
+      margin-bottom:0.7rem;
+    }
+    .service-desc { font-size:0.85rem; color:var(--text-muted); line-height:1.75; margin-bottom:1.5rem; }
+    .service-price { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:600; color:var(--gold); }
+    .service-price span { font-size:0.88rem; color:var(--text-dim); }
+    .card-glow {
+      position:absolute; width:100px;height:100px; border-radius:50%;
+      background:radial-gradient(circle,rgba(201,151,58,0.18),transparent);
+      bottom:-30px;right:-20px;
+      transition:transform 0.4s;
+    }
+    .service-card:hover .card-glow { transform:scale(2.2); }
+
+    /* ── WHY US ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .why-img-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 260px 200px;
+      gap: 0.75rem;
+    }
+    .why-img { border-radius: var(--radius-sm); overflow: hidden; }
+    .why-img:first-child { grid-row: span 2; }
+    .why-img-inner {
+      width:100%;height:100%;
+      display:flex;align-items:center;justify-content:center;
+      flex-direction:column;gap:0.5rem;
+      background:linear-gradient(135deg,rgba(45,18,0,0.92),rgba(13,6,0,0.97));
+      border:1px solid var(--border-gold);
+      position:relative;overflow:hidden;
+      transition:transform 0.6s cubic-bezier(0.23,1,0.32,1);
+    }
+    .why-img:hover .why-img-inner { transform:scale(1.04); }
+    .why-img-label {
+      position:absolute;bottom:1rem;left:1rem;
+      font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+      color:rgba(245,230,200,0.55);font-weight:500;
+    }
+    .why-points { margin-top:2rem; display:flex; flex-direction:column; gap:1.25rem; }
+    .why-point {
+      display:flex;align-items:flex-start;gap:1rem;
+      padding:1.25rem;
+      background:rgba(45,18,0,0.4);
+      border:1px solid var(--border-gold);
+      border-radius:var(--radius-sm);
+      transition:0.3s;
+    }
+    .why-point:hover { border-color:var(--border-gold-hover); background:rgba(45,18,0,0.7); }
+    .why-point-icon { font-size:1.6rem; flex-shrink:0; }
+    .why-point-title { font-weight:600; font-size:0.95rem; color:var(--cream); margin-bottom:0.25rem; }
+    .why-point-desc { font-size:0.83rem; color:var(--text-muted); line-height:1.65; }
+
+    /* ── SPECIALS ── */
+    .specials-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+    .special-card {
+      background:rgba(45,18,0,0.5);
+      border:1px solid var(--border-gold);
+      border-radius:var(--radius-sm);
+      padding:2.5rem;
+      display:flex;align-items:center;gap:2rem;
+      position:relative;overflow:hidden;
+      transition:0.3s; cursor:default;
+    }
+    .special-card:hover {
+      transform:translateY(-6px);
+      border-color:var(--border-gold-hover);
+      box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 30px rgba(201,151,58,0.1);
+    }
+    .special-glow {
+      position:absolute;inset:0;
+      background:radial-gradient(ellipse at 80% 50%,rgba(201,151,58,0.07),transparent 60%);
+      pointer-events:none;
+    }
+    .special-icon { font-size:3.5rem; flex-shrink:0; position:relative; z-index:1; }
+    .special-content { position:relative;z-index:1; }
+    .special-title { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:700; color:var(--cream); margin-bottom:0.5rem; }
+    .special-sub { font-size:0.85rem; color:var(--text-muted); line-height:1.65; }
+    .badge { display:inline-block; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+    .badge-gold { background: rgba(201,151,58,0.15); color: var(--gold); border: 1px solid rgba(201,151,58,0.3); }
+
+    /* ── TESTIMONIALS PREVIEW ── */
+    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .testi-card {
+      background:var(--card-bg);
+      border:1px solid var(--border-gold);
+      border-radius:var(--radius-sm);
+      padding:2rem; transition:0.3s;
+    }
+    .testi-card:hover { transform:translateY(-6px); border-color:var(--border-gold-hover); }
+    .testi-quote {
+      font-family:'Cormorant Garamond',serif;
+      font-style:italic; font-size:1.05rem;
+      color:var(--text-muted);line-height:1.75;
+      margin:1rem 0 1.5rem;
+    }
+    .testi-author { display:flex;align-items:center;gap:0.9rem; }
+    .testi-avatar {
+      width:40px;height:40px;border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),var(--copper));
+      display:flex;align-items:center;justify-content:center;
+      font-size:0.9rem;font-weight:700;color:var(--deep-roast);
+      flex-shrink:0;
+    }
+    .testi-name { font-weight:600; font-size:0.9rem; color:var(--cream); }
+    .testi-role { font-size:0.78rem; color:var(--text-dim); }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      padding:7rem 3rem; text-align:center;
+      position:relative; overflow:hidden;
+      background:linear-gradient(to bottom,transparent,rgba(201,151,58,0.04),transparent);
+    }
+    .cta-title {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.5rem,5vw,4rem);
+      font-weight:900;color:var(--cream);
+      margin-bottom:1rem;line-height:1.1;
+    }
+    .cta-title em { font-style:italic;color:var(--gold); }
+    .cta-sub {
+      font-family:'Cormorant Garamond',serif;
+      font-style:italic;font-size:1.15rem;
+      color:var(--text-muted);margin-bottom:2.5rem;
+    }
+    .cta-actions { display:flex;gap:1rem;justify-content:center;flex-wrap:wrap; }
+
+    /* ── NAV & FOOTER FALLBACKS ── */
+    .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 3rem; background: rgba(13,6,0,0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,151,58,0.1); transition:0.3s; }
+    .navbar.scrolled { padding: 1rem 3rem; background: rgba(13,6,0,0.95); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; opacity: 0.8; }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--deep-roast); padding: 0.6rem 1.5rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; }
+    .nav-cta:hover { background: var(--gold-light); }
+    .nav-toggle { display: none; cursor: pointer; background: none; border: none; }
+    .nav-toggle span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.3s; }
+
+    .ticker { overflow: hidden; white-space: nowrap; padding: 1.5rem 0; border-bottom: 1px solid var(--border-gold); border-top: 1px solid var(--border-gold); background: rgba(0,0,0,0.3); }
+    .ticker-track { display: inline-block; animation: marquee 20s linear infinite; }
+    .ticker-item { display: inline-block; padding: 0 2rem; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .ticker-dot { display: inline-block; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; margin-left: 2rem; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .stats-bar { display: flex; justify-content: space-around; padding: 3rem; border-bottom: 1px solid var(--border-gold); }
+    .stat-item { text-align: center; }
+    .stat-number { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); font-weight: 700; }
+    .stat-label { color: var(--text-dim); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.5rem; }
+
+    .site-footer { background: #080300; padding: 4rem 3rem; border-top: 1px solid var(--border-gold); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); font-weight: 900; display: block; margin-bottom: 1rem; }
+    .footer-tagline { color: var(--text-muted); line-height: 1.6; max-width: 250px; }
+    .footer-col-title { color: var(--cream); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .footer-links li { margin-bottom: 0.8rem; }
+    .footer-links a { color: var(--text-muted); font-size: 0.85rem; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-hours { color: var(--text-muted); font-size: 0.85rem; line-height: 1.8; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border-gold); color: var(--text-dim); font-size: 0.8rem; }
+    .footer-socials a { margin-left: 1.5rem; color: var(--text-muted); }
+    .footer-socials a:hover { color: var(--gold); }
+
+    @media(max-width:960px){
+      .hero { grid-template-columns:1fr; padding-top:9rem; }
+      .hero-right { display:none; }
+      .services-grid { grid-template-columns:1fr 1fr; }
+      .why-grid { grid-template-columns:1fr; }
+      .why-img-stack { display:none; }
+      .testi-grid { grid-template-columns:1fr; }
+      .specials-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.mobile-open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--deep-roast); padding: 2rem; border-bottom: 1px solid var(--border-gold); }
+    }
+    @media(max-width:600px){
+      .services-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Noir Brew</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="promotions.html">Specials</a></li>
+      <li><a href="testimonials.html">Reviews</a></li>
+      <li><a href="contact.html">Visit Us</a></li>
+    </ul>
+    <a href="reservation.html" class="nav-cta">Reserve a Table</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ════════════════════════════════════
+       HERO
+  ════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Left content -->
+    <div class="hero-left">
+      <div class="eyebrow">Artisan Roasters Since 2014</div>
+      <h1 class="hero-title">
+        Where Every<br>Cup is a
+        <em>Ritual.</em>
+      </h1>
+      <p class="hero-sub">
+        Single-origin beans, hand-selected from the world's finest estates.
+        Crafted with obsession. Served with warmth. Lingered over with pleasure.
+      </p>
+      <div class="hero-actions">
+        <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+        <a href="about.html" class="btn btn-ghost">Our Story</a>
+      </div>
+    </div>
+
+    <!-- 3D floating cup -->
+    <div class="hero-right">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="cup-stage">
+        <!-- Steam lines -->
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+        <div class="steam-line"></div>
+        <!-- Floating coffee beans -->
+        <div class="bean"></div>
+        <div class="bean"></div>
+        <div class="bean"></div>
+        <!-- Cup SVG -->
+        <svg width="280" height="320" viewBox="0 0 280 320" fill="none" xmlns="http://www.w3.org/2000/svg"
+             style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 40px 60px rgba(201,151,58,0.3)) drop-shadow(0 0 80px rgba(201,151,58,0.12))">
+          <ellipse cx="140" cy="295" rx="90" ry="12" fill="#000" opacity="0.5"/>
+          <ellipse cx="140" cy="275" rx="90" ry="16" fill="#2d1200"/>
+          <ellipse cx="140" cy="270" rx="90" ry="16" fill="url(#saucerG)"/>
+          <ellipse cx="140" cy="265" rx="70" ry="10" fill="#3a1800" opacity="0.6"/>
+          <path d="M85 180 Q80 200 88 240 Q95 255 140 260 Q185 255 192 240 Q200 200 195 180Z" fill="url(#cupG)"/>
+          <path d="M100 185 Q97 210 103 238 Q108 250 140 254 Q172 250 177 238 Q183 210 180 185Z" fill="url(#cupFront)" opacity="0.6"/>
+          <ellipse cx="140" cy="180" rx="55" ry="14" fill="url(#rimG)"/>
+          <ellipse cx="140" cy="178" rx="48" ry="11" fill="url(#coffeeG)"/>
+          <ellipse cx="140" cy="177" rx="22" ry="7" fill="rgba(245,230,200,0.18)" opacity="0.8"/>
+          <path d="M125 177 Q132 170 140 177 Q148 183 155 177" stroke="rgba(245,230,200,0.35)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M192 205 Q225 205 225 225 Q225 248 192 248" stroke="#5a2d00" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M192 205 Q218 205 218 225 Q218 245 192 245" stroke="url(#handleG)" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="140" cy="180" rx="55" ry="14" fill="none" stroke="url(#goldRim)" stroke-width="2" opacity="0.8"/>
+          <defs>
+            <linearGradient id="cupG" x1="85" y1="180" x2="195" y2="260" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4a2200"/>
+              <stop offset="40%" stop-color="#2d1200"/>
+              <stop offset="100%" stop-color="#1a0a00"/>
+            </linearGradient>
+            <linearGradient id="cupFront" x1="100" y1="185" x2="180" y2="254" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7a4520" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+            <linearGradient id="rimG" x1="85" y1="173" x2="195" y2="194" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5a2d00"/>
+              <stop offset="50%" stop-color="#7a4520"/>
+              <stop offset="100%" stop-color="#3a1800"/>
+            </linearGradient>
+            <radialGradient id="coffeeG" cx="45%" cy="40%">
+              <stop offset="0%" stop-color="#3d1f00"/>
+              <stop offset="60%" stop-color="#1f0d00"/>
+              <stop offset="100%" stop-color="#0d0600"/>
+            </radialGradient>
+            <linearGradient id="saucerG" x1="50" y1="270" x2="230" y2="270" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2d1200"/>
+              <stop offset="30%" stop-color="#5a2d00"/>
+              <stop offset="70%" stop-color="#4a2200"/>
+              <stop offset="100%" stop-color="#1a0a00"/>
+            </linearGradient>
+            <linearGradient id="handleG" x1="192" y1="205" x2="225" y2="248" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c9973a"/>
+              <stop offset="100%" stop-color="#7a4520"/>
+            </linearGradient>
+            <linearGradient id="goldRim" x1="85" y1="180" x2="195" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c9973a" stop-opacity="0"/>
+              <stop offset="30%" stop-color="#c9973a"/>
+              <stop offset="70%" stop-color="#e8c060"/>
+              <stop offset="100%" stop-color="#c9973a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <div class="scroll-hint">Scroll to explore</div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       TICKER
+  ════════════════════════════════════ -->
+  <div class="ticker" role="marquee" aria-label="Highlights">
+    <div class="ticker-track">
+      <span class="ticker-item">Single Origin Beans<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Cold Brew Reserve<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Artisan Pastries<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Pour Over Bar<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Estate Selection<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Roasted Daily<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Direct Trade Coffee<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Single Origin Beans<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Cold Brew Reserve<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Artisan Pastries<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Pour Over Bar<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Estate Selection<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Roasted Daily<span class="ticker-dot"></span></span>
+      <span class="ticker-item">Direct Trade Coffee<span class="ticker-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       STATS BAR
+  ════════════════════════════════════ -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">12+</div>
+      <div class="stat-label">Years of Craft</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">40+</div>
+      <div class="stat-label">Origin Coffees</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3</div>
+      <div class="stat-label">City Locations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Happy Guests</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       SIGNATURE MENU
+  ════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="eyebrow">Crafted Menu</div>
+      <h2 class="section-title">Signature <em>Brews</em></h2>
+      <p class="section-subtitle">Every cup tells a story of origin, process, and passion. Our menu changes with the seasons.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="card-glow"></div>
+        <span class="service-icon">☕</span>
+        <div class="service-cat">Espresso</div>
+        <div class="service-name">Black Noir Espresso</div>
+        <p class="service-desc">A double shot of our darkest roast. Chocolatey finish, smoke-kissed aroma, velvet crema that lingers.</p>
+        <div class="service-price">RM 12 <span>/ shot</span></div>
+      </div>
+      <div class="service-card">
+        <div class="card-glow"></div>
+        <span class="service-icon">🥛</span>
+        <div class="service-cat">Signature</div>
+        <div class="service-name">Oat Honey Latte</div>
+        <p class="service-desc">Silky oat milk, single-origin espresso, wildflower honey and a hint of sea salt caramel on the finish.</p>
+        <div class="service-price">RM 18 <span>/ cup</span></div>
+      </div>
+      <div class="service-card">
+        <div class="card-glow"></div>
+        <span class="service-icon">🧊</span>
+        <div class="service-cat">Cold Brew</div>
+        <div class="service-name">Reserve Cold Brew</div>
+        <p class="service-desc">18-hour steep. Ethiopian Yirgacheffe, bright notes of blueberry, jasmine, and citrus peel.</p>
+        <div class="service-price">RM 22 <span>/ bottle</span></div>
+      </div>
+      <div class="service-card">
+        <div class="card-glow"></div>
+        <span class="service-icon">🍵</span>
+        <div class="service-cat">Matcha</div>
+        <div class="service-name">Ceremonial Matcha</div>
+        <p class="service-desc">Ceremonial-grade from Uji, Japan. Whisked to a froth, layered over cold oat milk with a touch of vanilla.</p>
+        <div class="service-price">RM 20 <span>/ cup</span></div>
+      </div>
+      <div class="service-card">
+        <div class="card-glow"></div>
+        <span class="service-icon">🫖</span>
+        <div class="service-cat">Pour Over</div>
+        <div class="service-name">Pour Over Flight</div>
+        <p class="service-desc">Three origins, three stories. Guided by our barista. A ritual worth slowing down for.</p>
+        <div class="service-price">RM 35 <span>/ flight</span></div>
+      </div>
+      <div class="service-card">
+        <div class="card-glow"></div>
+        <span class="service-icon">🍫</span>
+        <div class="service-cat">Seasonal</div>
+        <div class="service-name">Dark Mocha Melt</div>
+        <p class="service-desc">70% cacao syrup, double espresso, steamed milk, finished with shaved Valrhona dark chocolate.</p>
+        <div class="service-price">RM 19 <span>/ cup</span></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="menu.html" class="btn btn-outline-gold">View Full Menu</a>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       WHY CHOOSE US
+  ════════════════════════════════════ -->
+  <section class="section" style="background:linear-gradient(to bottom,transparent,rgba(201,151,58,0.03),transparent)">
+    <div class="why-grid">
+      <div class="why-img-stack">
+        <div class="why-img">
+          <div class="why-img-inner" style="background:linear-gradient(160deg,#2d1200,#0d0600)">
+            <span style="font-size:4rem">🏛️</span>
+            <div class="why-img-label">Main Hall</div>
+          </div>
+        </div>
+        <div class="why-img">
+          <div class="why-img-inner" style="background:linear-gradient(160deg,#1a0a00,#2d1200)">
+            <span style="font-size:3rem">🫘</span>
+            <div class="why-img-label">Roastery</div>
+          </div>
+        </div>
+        <div class="why-img">
+          <div class="why-img-inner" style="background:linear-gradient(160deg,#3a1800,#1a0a00)">
+            <span style="font-size:3rem">🎵</span>
+            <div class="why-img-label">Jazz Evenings</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow">Why Choose Noir Brew</div>
+        <h2 class="section-title">A Sanctuary for<br><em>Coffee Lovers</em></h2>
+        <p class="section-subtitle">We don't just serve coffee — we craft moments. Here's what sets us apart.</p>
+
+        <div class="why-points">
+          <div class="why-point">
+            <span class="why-point-icon">🌍</span>
+            <div>
+              <div class="why-point-title">Direct Trade Sourcing</div>
+              <p class="why-point-desc">We work directly with farmers in Ethiopia, Colombia, and Yemen — ensuring fair wages and exceptional quality.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <span class="why-point-icon">🔥</span>
+            <div>
+              <div class="why-point-title">Roasted In-House Daily</div>
+              <p class="why-point-desc">Our on-site roastery means your cup is always within 48 hours of roast. Peak freshness, guaranteed.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <span class="why-point-icon">🏆</span>
+            <div>
+              <div class="why-point-title">Award-Winning Baristas</div>
+              <p class="why-point-desc">Our team includes national latte art champions and SCA-certified coffee educators.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <span class="why-point-icon">🌿</span>
+            <div>
+              <div class="why-point-title">Sustainably Operated</div>
+              <p class="why-point-desc">Zero single-use plastics. Compostable packaging. Carbon-neutral delivery since 2022.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       SPECIALS PREVIEW
+  ════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="eyebrow">Limited Editions</div>
+      <h2 class="section-title">This Season's <em>Specials</em></h2>
+    </div>
+    <div class="specials-grid">
+      <div class="special-card">
+        <div class="special-glow"></div>
+        <div class="special-icon">🌅</div>
+        <div class="special-content">
+          <span class="badge badge-gold" style="margin-bottom:0.75rem;display:inline-block">Morning Ritual</span>
+          <div class="special-title">Sunrise Brew Box</div>
+          <p class="special-sub">A curated morning kit — fresh roasted beans, a pour-over kit, and our signature granola. Ships weekly.</p>
+        </div>
+      </div>
+      <div class="special-card">
+        <div class="special-glow"></div>
+        <div class="special-icon">🌙</div>
+        <div class="special-content">
+          <span class="badge badge-gold" style="margin-bottom:0.75rem;display:inline-block">Night Edition</span>
+          <div class="special-title">Midnight Reserve</div>
+          <p class="special-sub">Our darkest roast, aged in bourbon barrels for 30 days. Available Friday evenings only.</p>
+        </div>
+      </div>
+      <div class="special-card">
+        <div class="special-glow"></div>
+        <div class="special-icon">🎁</div>
+        <div class="special-content">
+          <span class="badge badge-gold" style="margin-bottom:0.75rem;display:inline-block">Gift Set</span>
+          <div class="special-title">Connoisseur Collection</div>
+          <p class="special-sub">Three single-origins, tasting notes card, and a hand-blown glass pour-over. Perfect for gifting.</p>
+        </div>
+      </div>
+      <div class="special-card">
+        <div class="special-glow"></div>
+        <div class="special-icon">📚</div>
+        <div class="special-content">
+          <span class="badge badge-gold" style="margin-bottom:0.75rem;display:inline-block">Monthly</span>
+          <div class="special-title">Barista Masterclass</div>
+          <p class="special-sub">Hands-on training with our Head Barista — latte art, espresso dialing, and blind cupping sessions.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="promotions.html" class="btn btn-outline-gold">See All Promotions</a>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       TESTIMONIALS PREVIEW
+  ════════════════════════════════════ -->
+  <section class="section" style="background:linear-gradient(to bottom,transparent,rgba(201,151,58,0.03),transparent)">
+    <div class="section-header centered">
+      <div class="eyebrow">What Guests Say</div>
+      <h2 class="section-title">Stories Over <em>Coffee</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Noir Brew has completely ruined every other café for me. The pour-over flight is a spiritual experience — I come back every Saturday without fail."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AN</div>
+          <div>
+            <div class="testi-name">Aisha Noor</div>
+            <div class="testi-role">Regular, Bangsar</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"The ambience, the music, the coffee — everything is considered. This is what a café should feel like. My team holds every creative brief here now."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div>
+            <div class="testi-name">Rafiq Khalid</div>
+            <div class="testi-role">Creative Director, KL</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"I've visited specialty cafés in Tokyo, Melbourne, and Copenhagen. Noir Brew stands with the best of them. The Midnight Reserve is extraordinary."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">LC</div>
+          <div>
+            <div class="testi-name">Linh Chen</div>
+            <div class="testi-role">Coffee Blogger</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="testimonials.html" class="btn btn-ghost">Read All Reviews</a>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       CTA BAND
+  ════════════════════════════════════ -->
+  <section class="cta-band">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:1.5rem">
+      <span>Make It a Ritual</span>
+    </div>
+    <h2 class="cta-title">Ready for Your<br>Perfect <em>Cup?</em></h2>
+    <p class="cta-sub">Reserve your table or order ahead. We'll have it waiting.</p>
+    <div class="cta-actions">
+      <a href="reservation.html" class="btn btn-primary">Reserve a Table</a>
+      <a href="contact.html" class="btn btn-ghost">Find Us</a>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="footer-brand-logo">Noir Brew</a>
+        <p class="footer-tagline">Where every cup is a moment worth remembering. Crafted with intention since 2014.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="reservation.html">Reserve a Table</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Offerings</div>
+        <ul class="footer-links">
+          <li><a href="promotions.html">Promotions</a></li>
+          <li><a href="menu.html#gift">Gift Cards</a></li>
+          <li><a href="menu.html#subscription">Subscriptions</a></li>
+          <li><a href="contact.html">Catering</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Hours</div>
+        <div class="footer-hours">
+          Mon – Fri: 7am – 9pm<br>
+          Saturday: 8am – 10pm<br>
+          Sunday: 9am – 7pm<br><br>
+          KL Sentral · Bangsar · TTDI
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Noir Brew Sdn Bhd. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Inline JS: navbar scroll + mobile toggle -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('mobile-open');
+    });
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => links.classList.remove('mobile-open'));
+    });
+  </script>
+</body>
+</html>

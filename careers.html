@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Careers — Noir Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .jobs-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;}
+    .job-card{
+      background:var(--card-bg);border:1px solid var(--border-gold);
+      border-radius:var(--radius-sm);padding:2rem 2.5rem;
+      display:flex;justify-content:space-between;align-items:center;gap:2rem;
+      transition:all var(--transition);cursor:pointer;
+    }
+    .job-card:hover{border-color:var(--border-gold-hover);transform:translateX(6px);box-shadow:0 8px 40px rgba(0,0,0,0.4);}
+    .job-left{}
+    .job-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--cream);margin-bottom:0.4rem;}
+    .job-meta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.5rem;}
+    .job-tag{font-size:0.68rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);background:rgba(201,151,58,0.07);padding:0.25rem 0.65rem;border-radius:var(--radius-sm);}
+    .job-right{display:flex;gap:1rem;align-items:center;flex-shrink:0;}
+    .job-salary{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);}
+    .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem;}
+    .benefit-card{background:var(--card-bg);border:1px solid var(--border-gold);border-radius:var(--radius-sm);padding:1.75rem;transition:all var(--transition);}
+    .benefit-card:hover{border-color:var(--border-gold-hover);}
+    .benefit-icon{font-size:2rem;margin-bottom:0.75rem;display:block;}
+    .benefit-title{font-weight:600;font-size:0.95rem;color:var(--cream);margin-bottom:0.4rem;}
+    .benefit-desc{font-size:0.83rem;color:var(--text-muted);line-height:1.7;}
+    .apply-form-card{background:var(--card-bg);border:1px solid var(--border-gold);border-radius:var(--radius-sm);padding:3rem;margin-top:4rem;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+    @media(max-width:800px){.job-card{flex-direction:column;align-items:flex-start;}.benefits-grid{grid-template-columns:1fr 1fr;}.form-row{grid-template-columns:1fr;}}
+    @media(max-width:500px){.benefits-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Noir Brew</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="promotions.html">Specials</a></li>
+      <li><a href="contact.html">Visit Us</a></li>
+    </ul>
+    <div class="nav-right"><a href="signin.html" class="nav-signin-btn">Sign In</a><a href="signup.html" class="nav-cta">Sign Up</a></div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Careers</span></div>
+      <div class="eyebrow">Join the Team</div>
+      <h1 class="section-title">Work Where <em>Passion</em> Brews</h1>
+      <p class="section-subtitle">We hire for character, train for skill, and invest in people who care deeply.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="eyebrow">Open Positions</div>
+      <h2 class="section-title">Current <em>Vacancies</em></h2>
+    </div>
+    <div class="jobs-grid">
+      <div class="job-card">
+        <div class="job-left">
+          <div class="job-title">Senior Barista</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.4rem;max-width:500px">Lead the bar during peak service, mentor junior baristas, and maintain our signature quality standards. SCA certification preferred.</p>
+          <div class="job-meta">
+            <span class="job-tag">📍 Bangsar</span>
+            <span class="job-tag">⏰ Full-time</span>
+            <span class="job-tag">🏆 SCA Preferred</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <div class="job-salary">RM 3,500–4,500</div>
+          <a href="#apply" class="btn btn-outline-gold" style="padding:0.6rem 1.2rem;font-size:0.75rem">Apply</a>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="job-left">
+          <div class="job-title">Barista — All Locations</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.4rem;max-width:500px">Craft exceptional drinks, deliver warm hospitality, and be the face of Noir Brew every day. Training provided for the right candidate.</p>
+          <div class="job-meta">
+            <span class="job-tag">📍 KL · Bangsar · TTDI</span>
+            <span class="job-tag">⏰ Full & Part-time</span>
+            <span class="job-tag">✨ Training Provided</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <div class="job-salary">RM 2,200–3,200</div>
+          <a href="#apply" class="btn btn-outline-gold" style="padding:0.6rem 1.2rem;font-size:0.75rem">Apply</a>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="job-left">
+          <div class="job-title">Assistant Roaster</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.4rem;max-width:500px">Support our Head Roaster with daily roasting, green bean selection, quality control, and cupping sessions.</p>
+          <div class="job-meta">
+            <span class="job-tag">📍 Bangsar Roastery</span>
+            <span class="job-tag">⏰ Full-time</span>
+            <span class="job-tag">☕ Coffee Passion Required</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <div class="job-salary">RM 3,000–4,000</div>
+          <a href="#apply" class="btn btn-outline-gold" style="padding:0.6rem 1.2rem;font-size:0.75rem">Apply</a>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="job-left">
+          <div class="job-title">Café Manager</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.4rem;max-width:500px">Oversee daily operations, manage scheduling, handle inventory, and lead a team of 8–12 staff to deliver consistent excellence.</p>
+          <div class="job-meta">
+            <span class="job-tag">📍 TTDI</span>
+            <span class="job-tag">⏰ Full-time</span>
+            <span class="job-tag">👔 3yr F&B Experience</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <div class="job-salary">RM 4,500–6,000</div>
+          <a href="#apply" class="btn btn-outline-gold" style="padding:0.6rem 1.2rem;font-size:0.75rem">Apply</a>
+        </div>
+      </div>
+      <div class="job-card">
+        <div class="job-left">
+          <div class="job-title">Social Media &amp; Content Creator</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.4rem;max-width:500px">Create and manage content across Instagram, TikTok, and Facebook. Develop our visual brand story through photography, reels, and copy.</p>
+          <div class="job-meta">
+            <span class="job-tag">📍 Remote / Hybrid</span>
+            <span class="job-tag">⏰ Full-time</span>
+            <span class="job-tag">📸 Portfolio Required</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <div class="job-salary">RM 3,000–4,500</div>
+          <a href="#apply" class="btn btn-outline-gold" style="padding:0.6rem 1.2rem;font-size:0.75rem">Apply</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits -->
+    <div style="margin-top:5rem">
+      <div class="section-header">
+        <div class="eyebrow">Why Work With Us</div>
+        <h2 class="section-title">Our <em>Benefits</em></h2>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card"><span class="benefit-icon">☕</span><div class="benefit-title">Free Coffee Daily</div><p class="benefit-desc">Unlimited drinks during shifts plus a monthly beans allowance to take home.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">🎓</span><div class="benefit-title">SCA Training Funded</div><p class="benefit-desc">We fund SCA certification courses for all full-time staff after 6 months.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">✈️</span><div class="benefit-title">Origin Trips</div><p class="benefit-desc">Selected senior staff join annual origin sourcing trips to Ethiopia and Colombia.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">💆</span><div class="benefit-title">Wellness Allowance</div><p class="benefit-desc">RM 100/month wellness credit for gym, therapy, or health expenses.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">📈</span><div class="benefit-title">Clear Progression</div><p class="benefit-desc">Structured career path from Barista to Senior, Trainer, and Manager.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">🤝</span><div class="benefit-title">Family Culture</div><p class="benefit-desc">Small, close-knit teams. Monthly staff meals. Everyone's voice matters.</p></div>
+      </div>
+    </div>
+
+    <!-- Application Form -->
+    <div class="apply-form-card" id="apply">
+      <div class="eyebrow">Apply Now</div>
+      <h2 class="section-title" style="font-size:1.8rem;margin-bottom:2rem">Submit Your <em>Application</em></h2>
+      <form action="#" method="POST" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" type="text" placeholder="Your full name" required/></div>
+          <div class="form-group"><label class="form-label">Email *</label><input class="form-control" type="email" placeholder="your@email.com" required/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Phone *</label><input class="form-control" type="tel" placeholder="+60 12-345 6789" required/></div>
+          <div class="form-group">
+            <label class="form-label">Position Applying For *</label>
+            <select class="form-control" required>
+              <option value="">Select a role…</option>
+              <option>Senior Barista</option>
+              <option>Barista</option>
+              <option>Assistant Roaster</option>
+              <option>Café Manager</option>
+              <option>Social Media &amp; Content Creator</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Why Do You Want to Work at Noir Brew? *</label>
+          <textarea class="form-control" rows="4" placeholder="Tell us your story and why you'd be a great fit…" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Years of Coffee Experience</label>
+          <select class="form-control">
+            <option>No experience (willing to learn)</option>
+            <option>Less than 1 year</option>
+            <option>1–2 years</option>
+            <option>2–4 years</option>
+            <option>4+ years</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Attach CV / Resume</label>
+          <input class="form-control" type="file" accept=".pdf,.doc,.docx" style="padding:0.7rem"/>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><a href="index.html" class="footer-brand-logo">Noir Brew</a><p class="footer-tagline">Crafted with intention since 2014.</p></div>
+      <div><div class="footer-col-title">Explore</div><ul class="footer-links"><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Info</div><ul class="footer-links"><li><a href="faq.html">FAQ</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><div class="footer-col-title">Hours</div><div class="footer-hours">Mon–Fri: 7am–9pm<br>Sat: 8am–10pm<br>Sun: 9am–7pm</div></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Noir Brew Sdn Bhd.</div>
+      <div class="footer-socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
+    </div>
+  </footer>
+  <script>
+    const navbar=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60));
+    document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+  </script>
+</body>
+</html>

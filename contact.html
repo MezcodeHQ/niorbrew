@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact & Visit Us — Noir Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,600&display=swap" rel="stylesheet"/>
+  <!-- Note: External CSS removed, styles inlined below -->
+  <style>
+    /* ── CSS VARIABLES ── */
+    :root {
+      --gold: #c9973a;
+      --gold-light: #e8c060;
+      --cream: #f5e6c8;
+      --deep-roast: #0d0600;
+      --roast: #2d1200;
+      --roast-dark: #1a0a00;
+      --text-muted: rgba(245,230,200,0.6);
+      --text-dim: rgba(245,230,200,0.4);
+      --border-gold: rgba(201,151,58,0.3);
+      --border-gold-hover: rgba(201,151,58,0.8);
+      --radius-sm: 6px;
+      --card-bg: rgba(45,18,0,0.5);
+      --transition: all 0.3s ease;
+    }
+
+    /* ── GLOBAL RESET & BASE ── */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'DM Sans', sans-serif; background-color: var(--deep-roast); color: var(--cream); line-height: 1.6; overflow-x: hidden; }
+    a { text-decoration:none; transition:0.3s; color:inherit; }
+    ul { list-style:none; }
+
+    /* ── NAVBAR ── */
+    .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 3rem; background: rgba(13,6,0,0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,151,58,0.1); transition:0.3s; }
+    .navbar.scrolled { padding: 1rem 3rem; background: rgba(13,6,0,0.95); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; opacity: 0.8; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--gold); }
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .nav-signin-btn { color: rgba(245,230,200,0.7); font-size: 0.85rem; font-weight: 500; }
+    .nav-signin-btn:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--deep-roast); padding: 0.6rem 1.5rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .nav-toggle { display: none; cursor: pointer; background: none; border: none; }
+    .nav-toggle span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.3s; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(45,18,0,0.4), transparent 70%);
+      z-index: -1;
+    }
+    .breadcrumb { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 1rem; letter-spacing: 0.1em; }
+    .breadcrumb-sep { margin: 0 0.5rem; color: var(--border-gold); }
+    .eyebrow { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 1rem; display: block; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--cream); margin-bottom: 1rem; line-height: 1.1; }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-subtitle { max-width: 600px; margin: 0 auto; color: var(--text-muted); font-size: 1.1rem; }
+
+    /* ── SECTION LAYOUT ── */
+    .section { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+
+    /* ── CONTACT LAYOUT ── */
+    .contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;}
+    .contact-info-block{display:flex;flex-direction:column;gap:1.5rem;}
+    .info-card{
+      background:var(--card-bg);border:1px solid var(--border-gold);
+      border-radius:var(--radius-sm);padding:1.5rem;
+      display:flex;gap:1.25rem;align-items:center; /* Changed to center for image icon */
+      transition:var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .info-card:hover{border-color:var(--border-gold-hover); transform: translateX(5px); }
+    
+    /* Icon Image Styling */
+    .info-icon-img {
+      width: 60px; height: 60px; border-radius: 50%;
+      object-fit: cover; flex-shrink: 0;
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    
+    .info-label{font-size:0.68rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;}
+    .info-value{font-size:0.92rem;color:var(--cream);line-height:1.7;}
+    .info-value a{color:var(--cream);text-decoration:none;transition:color var(--transition);}
+    .info-value a:hover{color:var(--gold);}
+
+    /* Form */
+    .contact-form-card{
+      background:var(--card-bg);border:1px solid var(--border-gold);
+      border-radius:var(--radius-sm);padding:2.5rem;
+    }
+    .form-group{margin-bottom:1.25rem;}
+    .form-label{display:block;font-size:0.8rem;color:var(--cream);margin-bottom:0.5rem;font-weight:500;letter-spacing:0.05em;}
+    .form-control{
+      width:100%;padding:1rem;
+      background:rgba(45,18,0,0.4);border:1px solid var(--border-gold);border-radius:var(--radius-sm);
+      color:var(--cream);font-family:inherit;font-size:0.95rem;transition:var(--transition);
+    }
+    .form-control:focus{outline:none;border-color:var(--gold);background:rgba(45,18,0,0.6);}
+    .form-control::placeholder{color:var(--text-dim);}
+    select.form-control option { background: var(--roast-dark); color: var(--cream); }
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+
+    .btn { display:inline-block; padding:0.9rem 2rem; border-radius:50px; font-weight:600; text-align:center; border:none; cursor:pointer; transition:var(--transition); font-size:0.95rem; }
+    .btn-primary { background:var(--gold); color:var(--deep-roast); width:100%; letter-spacing:0.05em; }
+    .btn-primary:hover { background:var(--gold-light); transform: translateY(-2px); box-shadow: 0 5px 20px rgba(201,151,58,0.3); }
+
+    /* Map */
+    .map-placeholder{
+      width:100%;height:400px;
+      background:var(--roast-dark);
+      border:1px solid var(--border-gold);border-radius:var(--radius-sm);
+      overflow:hidden; margin-top:4rem;
+      position: relative;
+    }
+    .map-placeholder iframe{width:100%;height:100%;border:none;filter:grayscale(100%) invert(0.92) contrast(0.85) sepia(0.2) hue-rotate(160deg) saturate(0.8);}
+
+    /* Locations */
+    .locations-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem;}
+    .loc-card{
+      background:var(--card-bg);border:1px solid var(--border-gold);
+      border-radius:var(--radius-sm);overflow:hidden; /* Overflow hidden for image */
+      transition:var(--transition);
+      display: flex; flex-direction: column;
+    }
+    /* Added header image for location cards */
+    .loc-img-header {
+      height: 140px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .loc-img-header::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(to top, var(--card-bg), transparent);
+    }
+    
+    .loc-card-content { padding: 1.5rem; flex: 1; }
+    .loc-card:hover{border-color:var(--border-gold-hover);transform:translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.3);}
+    .loc-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--cream);margin-bottom:0.5rem;}
+    .loc-address{font-size:0.85rem;color:var(--text-muted);line-height:1.7;margin-bottom:1rem;}
+    .loc-hours{font-size:0.8rem;color:var(--text-dim);line-height:1.8;border-top:1px solid var(--border-gold);padding-top:1rem;}
+    
+    .badge { display:inline-block; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+    .badge-gold { background: rgba(201,151,58,0.15); color: var(--gold); border: 1px solid rgba(201,151,58,0.3); }
+    .badge-cream { background: rgba(245,230,200,0.1); color: var(--cream); border: 1px solid rgba(245,230,200,0.2); }
+
+    /* ── FOOTER ── */
+    .site-footer { background: #080300; padding: 4rem 3rem; border-top: 1px solid var(--border-gold); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); font-weight: 900; display: block; margin-bottom: 1rem; }
+    .footer-tagline { color: var(--text-muted); line-height: 1.6; max-width: 250px; }
+    .footer-col-title { color: var(--cream); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .footer-links li { margin-bottom: 0.8rem; }
+    .footer-links a { color: var(--text-muted); font-size: 0.85rem; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-hours { color: var(--text-muted); font-size: 0.85rem; line-height: 1.8; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border-gold); color: var(--text-dim); font-size: 0.8rem; }
+    .footer-socials a { margin-left: 1.5rem; color: var(--text-muted); }
+    .footer-socials a:hover { color: var(--gold); }
+
+    @media(max-width:900px){
+      .contact-layout{grid-template-columns:1fr;}
+      .form-row{grid-template-columns:1fr;}
+      .locations-row{grid-template-columns:1fr;}
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links, .nav-right { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.mobile-open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--deep-roast); padding: 2rem; border-bottom: 1px solid var(--border-gold); }
+    }
+    @media(max-width:600px){
+      .footer-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Noir Brew</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="promotions.html">Specials</a></li>
+      <li><a href="testimonials.html">Reviews</a></li>
+      <li><a href="contact.html" class="active">Visit Us</a></li>
+    </ul>
+    <div class="nav-right"><a href="signin.html" class="nav-signin-btn">Sign In</a><a href="signup.html" class="nav-cta">Sign Up</a></div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Contact</span></div>
+      <div class="eyebrow">Find Us</div>
+      <h1 class="section-title">Come Say <em>Hello</em></h1>
+      <p class="section-subtitle">Three locations across Kuala Lumpur. We'd love to meet you.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="contact-layout">
+      <!-- Info -->
+      <div class="contact-info-block">
+        <!-- Location Image -->
+        <div class="info-card">
+          <img src="https://images.unsplash.com/photo-1524350876685-274059332603?q=80&w=200&auto=format&fit=crop" alt="Location" class="info-icon-img">
+          <div>
+            <div class="info-label">Main Location</div>
+            <div class="info-value">No. 12, Jalan Telawi 3,<br>Bangsar, 59100<br>Kuala Lumpur, Malaysia</div>
+          </div>
+        </div>
+        <!-- Phone Image -->
+        <div class="info-card">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?q=80&w=200&auto=format&fit=crop" alt="Phone" class="info-icon-img">
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value"><a href="tel:+60321234567">+60 3-2123 4567</a><br><span style="font-size:0.8rem;color:var(--text-dim)">Mon–Fri 8am–6pm</span></div>
+          </div>
+        </div>
+        <!-- Email Image -->
+        <div class="info-card">
+          <img src="https://images.unsplash.com/photo-1563770095-39d468f95c83?q=80&w=200&auto=format&fit=crop" alt="Email" class="info-icon-img">
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">
+              <a href="mailto:hello@noirbrew.my">hello@noirbrew.my</a><br>
+              <a href="mailto:catering@noirbrew.my">catering@noirbrew.my</a>
+            </div>
+          </div>
+        </div>
+        <!-- Hours Image -->
+        <div class="info-card">
+          <img src="https://images.unsplash.com/photo-1456411507357-2fa2d7f4a114?q=80&w=200&auto=format&fit=crop" alt="Clock" class="info-icon-img">
+          <div>
+            <div class="info-label">Operating Hours</div>
+            <div class="info-value">
+              Mon – Fri: 7:00am – 9:00pm<br>
+              Saturday: 8:00am – 10:00pm<br>
+              Sunday: 9:00am – 7:00pm<br>
+              <span style="font-size:0.8rem;color:var(--text-dim)">Public Holidays: 10am–6pm</span>
+            </div>
+          </div>
+        </div>
+        <!-- Transport Image -->
+        <div class="info-card">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=200&auto=format&fit=crop" alt="Transport" class="info-icon-img">
+          <div>
+            <div class="info-label">Getting Here</div>
+            <div class="info-value">
+              <strong>LRT:</strong> Bangsar Station (3 min walk)<br>
+              <strong>Parking:</strong> Bangsar Village II P2–P4<br>
+              <strong>Bus:</strong> RapidKL T785, T414
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-card">
+        <h2 class="section-title" style="font-size:1.8rem;margin-bottom:0.5rem">Send Us a <em>Message</em></h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:2rem">For reservations, catering enquiries, or just to say hello.</p>
+        <form action="#" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">First Name</label>
+              <input class="form-control" type="text" id="fname" name="fname" placeholder="Aisha" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lname">Last Name</label>
+              <input class="form-control" type="text" id="lname" name="lname" placeholder="Noor" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-control" type="email" id="email" name="email" placeholder="hello@example.com" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number</label>
+            <input class="form-control" type="tel" id="phone" name="phone" placeholder="+60 12-345 6789"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subject">Subject</label>
+            <select class="form-control" id="subject" name="subject">
+              <option value="">Select a topic…</option>
+              <option>General Enquiry</option>
+              <option>Table Reservation</option>
+              <option>Catering &amp; Events</option>
+              <option>Press &amp; Media</option>
+              <option>Wholesale / Beans</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="msg">Message</label>
+            <textarea class="form-control" id="msg" name="msg" placeholder="Tell us how we can help…" rows="5"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-placeholder">
+      <!-- Google Maps Embed (Bangsar) -->
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.789212571652!2d101.6754572!3d3.1303735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc364068378675%3A0x7c0c9c5a5b5b5b5b!2sJalan%20Telawi%203%2C%20Bangsar%20Baru%2C%2059100%20Kuala%20Lumpur%2C%20Wilayah%20Persekutuan%20Kuala%20Lumpur!5e0!3m2!1sen!2smy!4v1700000000000!5m2!1sen!2smy" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <!-- All Locations -->
+    <div class="locations-row">
+      <div class="loc-card">
+        <div class="loc-img-header" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop');"></div>
+        <div class="loc-card-content">
+          <span class="badge badge-gold" style="margin-bottom:1rem;display:inline-block">Flagship</span>
+          <div class="loc-name">Bangsar</div>
+          <p class="loc-address">No. 12, Jalan Telawi 3,<br>Bangsar, 59100 KL</p>
+          <div class="loc-hours">
+            Mon–Fri: 7am–9pm<br>
+            Sat: 8am–10pm<br>
+            Sun: 9am–7pm
+          </div>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-img-header" style="background-image: url('https://images.unsplash.com/photo-1449824913929-4bd659f11169?q=80&w=1000&auto=format&fit=crop');"></div>
+        <div class="loc-card-content">
+          <span class="badge badge-cream" style="margin-bottom:1rem;display:inline-block">Location</span>
+          <div class="loc-name">KL Sentral</div>
+          <p class="loc-address">Lot G-08, Nu Sentral Mall,<br>KL Sentral, 50470 KL</p>
+          <div class="loc-hours">
+            Mon–Fri: 6:30am–9pm<br>
+            Sat–Sun: 7am–9pm<br>
+            PH: 8am–8pm
+          </div>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-img-header" style="background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1000&auto=format&fit=crop');"></div>
+        <div class="loc-card-content">
+          <span class="badge badge-cream" style="margin-bottom:1rem;display:inline-block">Location</span>
+          <div class="loc-name">TTDI</div>
+          <p class="loc-address">No. 5, Lorong Datuk Sulaiman 7,<br>TTDI, 60000 KL</p>
+          <div class="loc-hours">
+            Mon–Fri: 7am–9pm<br>
+            Sat: 8am–10pm<br>
+            Sun: 9am–7pm
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><a href="index.html" class="footer-brand-logo">Noir Brew</a><p class="footer-tagline">Crafted with intention since 2014.</p></div>
+      <div><div class="footer-col-title">Explore</div><ul class="footer-links"><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our Story</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><div class="footer-col-title">Info</div><ul class="footer-links"><li><a href="promotions.html">Promotions</a></li><li><a href="careers.html">Careers</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><div class="footer-col-title">Hours</div><div class="footer-hours">Mon–Fri: 7am–9pm<br>Sat: 8am–10pm<br>Sun: 9am–7pm</div></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Noir Brew Sdn Bhd.</div>
+      <div class="footer-socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
+    </div>
+  </footer>
+  <script>
+    const navbar=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60));
+    document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+  </script>
+</body>
+</html>

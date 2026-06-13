@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu — Noir Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .menu-filter {
+      display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:3rem;
+    }
+    .filter-btn {
+      padding:0.5rem 1.4rem;
+      background:transparent;
+      border:1px solid var(--border-gold);
+      color:var(--text-muted);
+      font-family:var(--font-body);
+      font-size:0.75rem;font-weight:600;
+      letter-spacing:0.15em;text-transform:uppercase;
+      border-radius:var(--radius-sm);cursor:pointer;
+      transition:all var(--transition);
+    }
+    .filter-btn:hover,.filter-btn.active{
+      background:var(--gold);color:var(--deep-roast);
+      border-color:var(--gold);
+    }
+    .menu-section-title {
+      font-family:'Playfair Display',serif;
+      font-size:1.8rem;font-weight:700;
+      color:var(--cream);margin-bottom:2rem;
+      display:flex;align-items:center;gap:1rem;
+    }
+    .menu-section-title::after{
+      content:'';flex:1;height:1px;
+      background:linear-gradient(to right,var(--border-gold),transparent);
+    }
+    .menu-list {
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:1px;background:var(--border-gold);
+      border:1px solid var(--border-gold);
+      margin-bottom:4rem;
+    }
+    .menu-item {
+      padding:1.75rem 2rem;
+      background:var(--deep-roast);
+      display:flex;justify-content:space-between;align-items:flex-start;
+      gap:1.5rem;
+      transition:background var(--transition);
+    }
+    .menu-item:hover{background:rgba(45,18,0,0.7);}
+    .item-info{flex:1;}
+    .item-name{
+      font-family:'Playfair Display',serif;
+      font-size:1.05rem;font-weight:700;
+      color:var(--cream);margin-bottom:0.35rem;
+    }
+    .item-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.7;}
+    .item-tags{display:flex;gap:0.5rem;margin-top:0.6rem;flex-wrap:wrap;}
+    .item-tag{
+      font-size:0.6rem;font-weight:600;letter-spacing:0.15em;
+      text-transform:uppercase;padding:0.2rem 0.6rem;
+      background:rgba(201,151,58,0.1);color:var(--gold);
+      border-radius:var(--radius-sm);
+    }
+    .item-price{
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.5rem;font-weight:600;color:var(--gold);
+      white-space:nowrap;flex-shrink:0;
+    }
+    .pricing-table-wrap{margin-top:5rem;}
+    @media(max-width:700px){.menu-list{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Noir Brew</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="promotions.html">Specials</a></li>
+      <li><a href="testimonials.html">Reviews</a></li>
+      <li><a href="contact.html">Visit Us</a></li>
+    </ul>
+    <div class="nav-right"><a href="signin.html" class="nav-signin-btn">Sign In</a><a href="signup.html" class="nav-cta">Sign Up</a></div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span class="breadcrumb-sep">›</span>
+        <span>Menu</span>
+      </div>
+      <div class="eyebrow">Full Menu</div>
+      <h1 class="section-title">What We <em>Brew</em></h1>
+      <p class="section-subtitle">Seasonally curated. Sourced with care. Crafted with obsession.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <!-- Filter Buttons -->
+    <div class="menu-filter">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Espresso</button>
+      <button class="filter-btn">Cold Brew</button>
+      <button class="filter-btn">Pour Over</button>
+      <button class="filter-btn">Matcha &amp; Tea</button>
+      <button class="filter-btn">Pastries</button>
+      <button class="filter-btn">Seasonal</button>
+    </div>
+
+    <!-- Hot Coffees -->
+    <div class="menu-section-title">☕ Hot Coffees</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Black Noir Espresso</div>
+          <p class="item-desc">Double shot, chocolatey finish, smoke-kissed aroma, velvet crema.</p>
+          <div class="item-tags"><span class="item-tag">Signature</span><span class="item-tag">Strong</span></div>
+        </div>
+        <div class="item-price">RM 12</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Oat Honey Latte</div>
+          <p class="item-desc">Silky oat milk, espresso, wildflower honey, sea salt caramel.</p>
+          <div class="item-tags"><span class="item-tag">Bestseller</span><span class="item-tag">Plant-based</span></div>
+        </div>
+        <div class="item-price">RM 18</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Dark Mocha Melt</div>
+          <p class="item-desc">70% Valrhona cacao, double espresso, steamed milk, shaved chocolate.</p>
+          <div class="item-tags"><span class="item-tag">Seasonal</span></div>
+        </div>
+        <div class="item-price">RM 19</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Flat White</div>
+          <p class="item-desc">Ristretto-based, micro-foam milk, silky and strong. Pure simplicity.</p>
+          <div class="item-tags"><span class="item-tag">Classic</span></div>
+        </div>
+        <div class="item-price">RM 15</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Cortado</div>
+          <p class="item-desc">Equal parts espresso and warm milk. Balanced. Elegant.</p>
+        </div>
+        <div class="item-price">RM 14</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Americano</div>
+          <p class="item-desc">Double shot, hot water. Clean, long, and bold.</p>
+        </div>
+        <div class="item-price">RM 11</div>
+      </div>
+    </div>
+
+    <!-- Cold Brew & Iced -->
+    <div class="menu-section-title">🧊 Cold Brew &amp; Iced</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Reserve Cold Brew</div>
+          <p class="item-desc">18-hour steep. Ethiopian Yirgacheffe. Blueberry, jasmine, citrus peel.</p>
+          <div class="item-tags"><span class="item-tag">Award-winning</span><span class="item-tag">Single Origin</span></div>
+        </div>
+        <div class="item-price">RM 22</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Iced Oat Latte</div>
+          <p class="item-desc">Cold-extracted espresso, oat milk, served over large-format ice.</p>
+          <div class="item-tags"><span class="item-tag">Plant-based</span></div>
+        </div>
+        <div class="item-price">RM 17</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Nitro Cold Brew</div>
+          <p class="item-desc">Nitrogen-infused cold brew. Creamy, dark, cascading. No milk needed.</p>
+          <div class="item-tags"><span class="item-tag">New</span></div>
+        </div>
+        <div class="item-price">RM 24</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Coconut Cold Brew</div>
+          <p class="item-desc">Cold brew floated over fresh Thai coconut milk and toasted coconut flakes.</p>
+          <div class="item-tags"><span class="item-tag">Tropical</span></div>
+        </div>
+        <div class="item-price">RM 20</div>
+      </div>
+    </div>
+
+    <!-- Pour Over -->
+    <div class="menu-section-title">🫖 Pour Over Bar</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Ethiopia Yirgacheffe</div>
+          <p class="item-desc">Floral, bergamot, lemon zest. Light roast. SCA score 91.</p>
+          <div class="item-tags"><span class="item-tag">Light Roast</span><span class="item-tag">Bright</span></div>
+        </div>
+        <div class="item-price">RM 28</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Yemen Haraaz</div>
+          <p class="item-desc">Wild, winey, dried fruit. One of the rarest origins in the world.</p>
+          <div class="item-tags"><span class="item-tag">Rare</span><span class="item-tag">Natural Process</span></div>
+        </div>
+        <div class="item-price">RM 34</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Colombia Huila Washed</div>
+          <p class="item-desc">Brown sugar, red apple, clean caramel. Classic and approachable.</p>
+          <div class="item-tags"><span class="item-tag">Medium Roast</span></div>
+        </div>
+        <div class="item-price">RM 26</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Pour Over Flight (3)</div>
+          <p class="item-desc">Three origins, guided by our barista. Includes tasting cards.</p>
+          <div class="item-tags"><span class="item-tag">Experience</span></div>
+        </div>
+        <div class="item-price">RM 65</div>
+      </div>
+    </div>
+
+    <!-- Matcha & Tea -->
+    <div class="menu-section-title">🍵 Matcha &amp; Tea</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Ceremonial Matcha</div>
+          <p class="item-desc">Uji, Japan. Whisked to a froth, layered over cold oat milk.</p>
+          <div class="item-tags"><span class="item-tag">Ceremonial Grade</span></div>
+        </div>
+        <div class="item-price">RM 20</div>
+      </div>
+      <div class="menu-item">
+        <div class="item-info">
+          <div class="item-name">Hojicha Latte</div>
+          <p class="item-desc">Roasted green tea, toasty and warming. With steamed oat milk.</p>
+        </div>
+        <div class="item-price">RM 18</div>
+      </div>
+    </div>
+
+    <!-- Pricing Comparison Table -->
+    <div class="pricing-table-wrap" id="pricing">
+      <div class="eyebrow">Menu Pricing Overview</div>
+      <h2 class="section-title" style="margin-bottom:2rem">Full <em>Price List</em></h2>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Noir Brew — Menu Price Table 2026</caption>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Item</th>
+              <th>Size</th>
+              <th colspan="2">Price (RM)</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="3">Espresso</td>
+              <td>Black Noir Espresso</td>
+              <td>Single / Double</td>
+              <td>8</td>
+              <td>12</td>
+              <td>Signature blend</td>
+            </tr>
+            <tr>
+              <td>Americano</td>
+              <td>Regular / Large</td>
+              <td>11</td>
+              <td>14</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Flat White</td>
+              <td>200ml</td>
+              <td colspan="2">15</td>
+              <td>Ristretto-based</td>
+            </tr>
+            <tr>
+              <td rowspan="2">Cold Brew</td>
+              <td>Reserve Cold Brew</td>
+              <td>300ml</td>
+              <td colspan="2">22</td>
+              <td>18hr steep</td>
+            </tr>
+            <tr>
+              <td>Nitro Cold Brew</td>
+              <td>300ml</td>
+              <td colspan="2">24</td>
+              <td>N₂ infused</td>
+            </tr>
+            <tr>
+              <td rowspan="2">Pour Over</td>
+              <td>Single Origin</td>
+              <td>200ml</td>
+              <td>26</td>
+              <td>34</td>
+              <td>Origin varies</td>
+            </tr>
+            <tr>
+              <td>Flight (3 origins)</td>
+              <td>3×100ml</td>
+              <td colspan="2">65</td>
+              <td>With tasting card</td>
+            </tr>
+            <tr>
+              <td>Matcha &amp; Tea</td>
+              <td>Ceremonial Matcha</td>
+              <td>300ml</td>
+              <td colspan="2">20</td>
+              <td>Uji, Japan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="footer-brand-logo">Noir Brew</a>
+        <p class="footer-tagline">Where every cup is a moment worth remembering. Crafted with intention since 2014.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="reservation.html">Reserve a Table</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Offerings</div>
+        <ul class="footer-links">
+          <li><a href="promotions.html">Promotions</a></li>
+          <li><a href="contact.html">Catering</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Hours</div>
+        <div class="footer-hours">Mon–Fri: 7am–9pm<br>Sat: 8am–10pm<br>Sun: 9am–7pm<br><br>KL · Bangsar · TTDI</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Noir Brew Sdn Bhd. All rights reserved.</div>
+      <div class="footer-socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60));
+    const toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+    toggle.addEventListener('click',()=>links.classList.toggle('open'));
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

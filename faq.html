@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ — Noir Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .faq-layout{display:grid;grid-template-columns:1fr 2.2fr;gap:5rem;align-items:start;}
+    .faq-sidebar{position:sticky;top:7rem;}
+    .faq-cat-list{display:flex;flex-direction:column;gap:0.5rem;margin-top:2rem;}
+    .faq-cat-link{
+      padding:0.75rem 1.25rem;border-radius:var(--radius-sm);
+      font-size:0.82rem;font-weight:500;color:var(--text-muted);
+      cursor:pointer;transition:all var(--transition);
+      border:1px solid transparent;text-decoration:none;display:block;
+    }
+    .faq-cat-link:hover,.faq-cat-link.active{
+      background:rgba(201,151,58,0.08);border-color:var(--border-gold);color:var(--gold);
+    }
+    .faq-section{margin-bottom:3.5rem;}
+    .faq-section-title{
+      font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;
+      color:var(--cream);margin-bottom:1.5rem;
+      display:flex;align-items:center;gap:0.75rem;
+    }
+    @media(max-width:900px){.faq-layout{grid-template-columns:1fr;}.faq-sidebar{position:static;}}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Noir Brew</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="promotions.html">Specials</a></li>
+      <li><a href="contact.html">Visit Us</a></li>
+    </ul>
+    <div class="nav-right"><a href="signin.html" class="nav-signin-btn">Sign In</a><a href="signup.html" class="nav-cta">Sign Up</a></div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>FAQ</span></div>
+      <div class="eyebrow">Got Questions?</div>
+      <h1 class="section-title">Frequently Asked <em>Questions</em></h1>
+      <p class="section-subtitle">Everything you need to know about Noir Brew.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="faq-layout">
+      <!-- Sidebar -->
+      <div class="faq-sidebar">
+        <div class="eyebrow">Categories</div>
+        <div class="faq-cat-list">
+          <a class="faq-cat-link active" href="#general">☕ General</a>
+          <a class="faq-cat-link" href="#menu">🍵 Menu &amp; Drinks</a>
+          <a class="faq-cat-link" href="#reservations">📅 Reservations</a>
+          <a class="faq-cat-link" href="#membership">🎟️ Membership</a>
+          <a class="faq-cat-link" href="#catering">🎉 Catering</a>
+          <a class="faq-cat-link" href="#other">💬 Other</a>
+        </div>
+        <div style="margin-top:3rem;padding:1.5rem;background:var(--card-bg);border:1px solid var(--border-gold);border-radius:var(--radius-sm);">
+          <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">Still need help?</div>
+          <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.7;margin-bottom:1rem;">Our team is always happy to assist.</p>
+          <a href="contact.html" class="btn btn-outline-gold" style="display:block;text-align:center;padding:0.65rem">Contact Us</a>
+        </div>
+      </div>
+
+      <!-- FAQ content -->
+      <div>
+        <!-- General -->
+        <div class="faq-section" id="general">
+          <div class="faq-section-title">☕ General</div>
+          <div class="accordion-item active">
+            <button class="accordion-header">Where are your locations?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">We have three locations: Bangsar (flagship), KL Sentral (Nu Sentral Mall), and TTDI. Our Bangsar location houses our on-site roastery and is open for pour-over flights and masterclasses.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">What are your opening hours?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Monday to Friday: 7am–9pm. Saturday: 8am–10pm. Sunday: 9am–7pm. Public holidays: 10am–6pm. KL Sentral opens 30 minutes earlier on weekdays (6:30am).</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Is Noir Brew halal-certified?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Yes. All three Noir Brew locations are JAKIM halal-certified. Our supply chain, ingredients, and preparation processes are fully halal-compliant. Certificates are displayed at each location.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Do you have Wi-Fi?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Yes, complimentary high-speed Wi-Fi is available at all locations. Ask our team for the password at the bar.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Is Noir Brew suitable for remote work?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Absolutely. We welcome remote workers and have dedicated quiet sections. We ask that during peak hours (8–10am and 12–2pm), laptop users limit their stay to 2 hours to ensure seating for all guests.</div></div>
+          </div>
+        </div>
+
+        <!-- Menu -->
+        <div class="faq-section" id="menu">
+          <div class="faq-section-title">🍵 Menu &amp; Drinks</div>
+          <div class="accordion-item">
+            <button class="accordion-header">Do you offer plant-based / vegan options?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Yes. We offer oat milk, almond milk, and soy milk as alternatives at no extra charge. Our matcha drinks, most cold brews, and several pastries are fully plant-based. Our staff can advise on any specific item.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">What coffee origins do you currently serve?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Our pour-over bar rotates seasonally. We typically feature 3–5 single origins at any time — commonly from Ethiopia, Colombia, Yemen, Guatemala, and Indonesia. Current origins are listed on our in-café menu board.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Can I buy your beans to take home?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Yes! Our freshly roasted beans are available for purchase in 250g bags at all locations. We also offer a monthly subscription — 250g delivered to your door every 4 weeks.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Do you have a food menu?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">We serve a curated selection of artisan pastries, toasts, and light bites — all freshly prepared. Our food menu changes with the seasons. Bangsar has the most extensive food offering.</div></div>
+          </div>
+        </div>
+
+        <!-- Reservations -->
+        <div class="faq-section" id="reservations">
+          <div class="faq-section-title">📅 Reservations</div>
+          <div class="accordion-item">
+            <button class="accordion-header">Do I need a reservation?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Walk-ins are always welcome, subject to availability. However, we recommend reservations on weekends and for groups of 4 or more to guarantee your table.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">How far in advance can I book?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">You can book up to 30 days in advance through our website reservation form. For large groups or private events, contact us at least 2 weeks ahead.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">What is your cancellation policy?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">We ask for at least 2 hours' notice for cancellations. For private event bookings, 48 hours' notice is required. Repeated no-shows may affect future booking eligibility.</div></div>
+          </div>
+        </div>
+
+        <!-- Membership -->
+        <div class="faq-section" id="membership">
+          <div class="faq-section-title">🎟️ Membership</div>
+          <div class="accordion-item">
+            <button class="accordion-header">What is the Noir Pass?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">The Noir Pass is our monthly subscription — one drink per day, every day, for RM 99/month. That works out to less than RM 3.30 per cup. It's our best value offer and is limited to 200 spots per location.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">How do I get my free birthday drink?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Create a Noir Brew account and add your date of birth. During your birthday month, your complimentary drink credit will be added automatically. Just show your account at the bar — no minimum spend required.</div></div>
+          </div>
+        </div>
+
+        <!-- Catering -->
+        <div class="faq-section" id="catering">
+          <div class="faq-section-title">🎉 Catering &amp; Events</div>
+          <div class="accordion-item">
+            <button class="accordion-header">Do you offer catering services?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Yes. We provide premium coffee catering for corporate events, weddings, product launches, and private gatherings. Our catering team brings equipment, baristas, and everything needed for a full café experience at your venue.</div></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Can I rent Noir Brew for a private event?<span class="accordion-icon">+</span></button>
+            <div class="accordion-body"><div class="accordion-content">Our Bangsar location can be booked exclusively for private events during off-peak hours (before 7am or after closing). Capacity is up to 60 guests. Contact us at hello@noirbrew.my for pricing and availability.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><a href="index.html" class="footer-brand-logo">Noir Brew</a><p class="footer-tagline">Crafted with intention since 2014.</p></div>
+      <div><div class="footer-col-title">Explore</div><ul class="footer-links"><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Info</div><ul class="footer-links"><li><a href="promotions.html">Promotions</a></li><li><a href="careers.html">Careers</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><div class="footer-col-title">Hours</div><div class="footer-hours">Mon–Fri: 7am–9pm<br>Sat: 8am–10pm<br>Sun: 9am–7pm</div></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Noir Brew Sdn Bhd.</div>
+      <div class="footer-socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
+    </div>
+  </footer>
+  <script>
+    const navbar=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60));
+    document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+    document.querySelectorAll('.accordion-header').forEach(btn=>{
+      btn.addEventListener('click',function(){
+        const item=this.parentElement;
+        const wasActive=item.classList.contains('active');
+        document.querySelectorAll('.accordion-item').forEach(i=>i.classList.remove('active'));
+        if(!wasActive) item.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

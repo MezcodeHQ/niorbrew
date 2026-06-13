@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Noir Brew</title>
+
+  <!-- Google Fonts (Matching Index Page) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── CSS VARIABLES & RESET ── */
+    :root {
+      --gold: #c9973a;
+      --gold-light: #e8c060;
+      --gold-dim: rgba(201,151,58,0.3);
+      --cream: #f5e6c8;
+      --deep-roast: #0d0600;
+      --roast-dark: #1a0a00;
+      --roast-med: #2d1200;
+      --text-muted: rgba(245,230,200,0.6);
+      --text-dim: rgba(245,230,200,0.4);
+      --border-gold: rgba(201,151,58,0.3);
+      --border-gold-hover: rgba(201,151,58,0.8);
+      --radius-sm: 6px;
+      --transition: all 0.3s ease;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--deep-roast);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration:none; transition: var(--transition); }
+    ul { list-style:none; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      transition: background 0.3s;
+      background: rgba(13,6,0,0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,151,58,0.1);
+    }
+    .navbar.scrolled { background: rgba(13,6,0,0.98); padding: 1rem 3rem; }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: var(--cream);
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--gold); }
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .nav-signin-btn {
+      color: var(--cream);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+    }
+    .nav-signin-btn:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--cream);
+      color: var(--deep-roast);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .nav-cta:hover { background: #fff; transform: translateY(-2px); }
+    .nav-toggle { display: none; cursor: pointer; background: none; border: none; }
+    .nav-toggle span { display: block; width: 25px; height: 2px; background: var(--gold); margin: 6px 0; transition: 0.3s; }
+
+    /* ── AUTH PAGE LAYOUT ── */
+    .auth-page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    /* ── LEFT PANEL ── */
+    .auth-left {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #2d1200 0%, #0d0600 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 4rem;
+    }
+    .auth-left-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,151,58,0.08) 0%, transparent 70%);
+      z-index: 1;
+    }
+    
+    /* 3D STAGE (Cloned from Index Page) */
+    .hero-right-clone {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%; height: 100%;
+      display: flex; justify-content: center; align-items: center;
+      perspective: 1200px;
+      z-index: 1;
+    }
+    .cup-stage {
+      position: relative;
+      width: 340px; height: 440px;
+      animation: floatRotate 7s ease-in-out infinite;
+    }
+    .ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(201,151,58,0.15);
+      animation: pulseRing 4s ease-in-out infinite;
+    }
+    .ring:nth-child(1) { width:280px;height:280px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:0s }
+    .ring:nth-child(2) { width:360px;height:360px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:0.8s;border-color:rgba(201,151,58,0.08) }
+    .ring:nth-child(3) { width:440px;height:440px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:1.6s;border-color:rgba(201,151,58,0.05) }
+    
+    .steam-line {
+      position: absolute; width: 3px; border-radius: 2px;
+      background: linear-gradient(to top, transparent, rgba(245,230,200,0.4), transparent);
+      animation: riseUp 2.5s ease-in-out infinite; top: 22%;
+    }
+    .steam-line:nth-child(4) { left: 38%; height:50px; animation-delay:0s }
+    .steam-line:nth-child(5) { left: 52%; height:70px; animation-delay:0.6s }
+    .steam-line:nth-child(6) { left: 66%; height:45px; animation-delay:1.2s }
+
+    .bean {
+      position: absolute; width: 16px; height: 10px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 10px rgba(201,151,58,0.4);
+      animation: orbitBean 8s linear infinite;
+    }
+    .bean::after {
+      content:''; position:absolute; top:50%;left:50%;transform:translate(-50%,-50%);
+      width:60%;height:2px; background:var(--roast-dark);border-radius:2px;
+    }
+    .bean:nth-child(7)  { animation-delay:0s;   top:12%;left:-18% }
+    .bean:nth-child(8)  { animation-delay:-2.5s; top:68%;left:108% }
+    .bean:nth-child(9)  { animation-delay:-5s;   top:25%;left:110% }
+
+    /* Left Panel Content */
+    .auth-left-content { position: relative; z-index: 2; pointer-events: none; }
+    .auth-logo-text {
+      position: absolute; top: 3rem; left: 4rem;
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      font-weight: 900; color: var(--gold); pointer-events: auto;
+    }
+    .auth-left-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 900;
+      color: var(--cream); line-height: 1.1; margin-bottom: 1rem;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .auth-left-title em { font-style: italic; color: var(--gold); }
+    .auth-left-sub {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1.1rem; color: var(--text-muted); line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .auth-perks {
+      display: flex; flex-direction: column; gap: 0.6rem;
+      background: rgba(0,0,0,0.3);
+      padding: 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gold);
+      pointer-events: auto;
+    }
+    .auth-perk {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.85rem; color: var(--text-muted);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .auth-perk::before {
+      content:'✓'; color: var(--gold); font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .auth-right {
+      background: var(--deep-roast);
+      display: flex; align-items: center; justify-content: center;
+      padding: 4rem 3rem;
+    }
+    .auth-form-wrap { width: 100%; max-width: 420px; }
+
+    .auth-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--cream); margin-bottom: 0.5rem; }
+    .auth-title em { font-style: italic; color: var(--gold); }
+    .auth-sub { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2.5rem; }
+    .auth-sub a { color: var(--gold); font-weight: 600; }
+
+    /* Buttons */
+    .btn { display:inline-block; padding:0.9rem 2rem; border-radius:50px; font-weight:600; text-align:center; border:none; cursor:pointer; transition:var(--transition); }
+    .btn-primary { background:var(--gold); color:var(--deep-roast); font-size:1rem; width:100%; letter-spacing:0.05em; }
+    .btn-primary:hover { background:var(--gold-light); transform: translateY(-2px); box-shadow: 0 5px 20px rgba(201,151,58,0.3); }
+    
+    .social-btn {
+      width: 100%; padding: 0.9rem; background: transparent;
+      border: 1px solid var(--border-gold); border-radius: var(--radius-sm);
+      color: var(--cream); font-family: var(--font-body); font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: all var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.75rem;
+    }
+    .social-btn:hover { border-color: var(--gold); background: rgba(201,151,58,0.05); }
+
+    /* Form Elements */
+    .auth-divider { display: flex; align-items: center; gap: 1rem; margin: 1.8rem 0; }
+    .auth-divider::before, .auth-divider::after { content:''; flex: 1; height: 1px; background: var(--border-gold); }
+    .auth-divider span { font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .form-group { margin-bottom: 1.1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-label { display: block; font-size: 0.8rem; color: var(--cream); margin-bottom: 0.5rem; font-weight: 500; letter-spacing: 0.05em; }
+    .form-control {
+      width: 100%; padding: 1rem;
+      background: rgba(45,18,0,0.4);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .form-control:focus { outline: none; border-color: var(--gold); background: rgba(45,18,0,0.6); }
+    .form-control::placeholder { color: var(--text-dim); }
+    
+    /* Date Input specific fix for dark mode */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      opacity: 0.6;
+      cursor: pointer;
+    }
+
+    .form-check { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; }
+    .form-check input { margin-top: 3px; accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+    .form-check label { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .form-check a { color: var(--gold); font-weight: 500; }
+
+    /* ── ANIMATIONS KEYFRAMES ── */
+    @keyframes floatRotate {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(1deg); }
+    }
+    @keyframes riseUp {
+      0% { transform: translateY(0) scaleY(1); opacity: 0; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-40px) scaleY(1.5); opacity: 0; }
+    }
+    @keyframes orbitBean {
+      0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 960px){
+      .auth-page { grid-template-columns: 1fr; }
+      .auth-left { display: none; }
+      .auth-right { padding: 6rem 2rem 3rem; }
+      .nav-links, .nav-right { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.mobile-open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 100%; left: 0; width: 100%; background: var(--deep-roast);
+        padding: 2rem; border-bottom: 1px solid var(--border-gold);
+      }
+      .nav-links.mobile-open a { padding: 10px 0; display: block; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Noir Brew</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="promotions.html">Specials</a></li>
+      <li><a href="contact.html">Visit Us</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="signin.html" class="nav-signin-btn">Sign In</a>
+      <a href="signup.html" class="nav-cta">Sign Up</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ════════════════════════════════════
+       AUTH PAGE
+  ════════════════════════════════════ -->
+  <div class="auth-page">
+    
+    <!-- Left Panel: 3D Cup Animation (Same as Sign In) -->
+    <div class="auth-left">
+      <div class="auth-left-bg"></div>
+      
+      <!-- Reused Hero Visual Logic -->
+      <div class="hero-right-clone">
+        <div class="cup-stage">
+          <!-- Rings -->
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <!-- Steam Lines -->
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+          <!-- Floating Beans -->
+          <div class="bean"></div>
+          <div class="bean"></div>
+          <div class="bean"></div>
+          
+          <!-- THE SVG CUP (Exact code from Index) -->
+          <svg width="280" height="320" viewBox="0 0 280 320" fill="none" xmlns="http://www.w3.org/2000/svg"
+               style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 40px 60px rgba(201,151,58,0.3)) drop-shadow(0 0 80px rgba(201,151,58,0.12))">
+            <ellipse cx="140" cy="295" rx="90" ry="12" fill="#000" opacity="0.5"/>
+            <ellipse cx="140" cy="275" rx="90" ry="16" fill="#2d1200"/>
+            <ellipse cx="140" cy="270" rx="90" ry="16" fill="url(#saucerG)"/>
+            <ellipse cx="140" cy="265" rx="70" ry="10" fill="#3a1800" opacity="0.6"/>
+            <path d="M85 180 Q80 200 88 240 Q95 255 140 260 Q185 255 192 240 Q200 200 195 180Z" fill="url(#cupG)"/>
+            <path d="M100 185 Q97 210 103 238 Q108 250 140 254 Q172 250 177 238 Q183 210 180 185Z" fill="url(#cupFront)" opacity="0.6"/>
+            <ellipse cx="140" cy="180" rx="55" ry="14" fill="url(#rimG)"/>
+            <ellipse cx="140" cy="178" rx="48" ry="11" fill="url(#coffeeG)"/>
+            <ellipse cx="140" cy="177" rx="22" ry="7" fill="rgba(245,230,200,0.18)" opacity="0.8"/>
+            <path d="M125 177 Q132 170 140 177 Q148 183 155 177" stroke="rgba(245,230,200,0.35)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M192 205 Q225 205 225 225 Q225 248 192 248" stroke="#5a2d00" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M192 205 Q218 205 218 225 Q218 245 192 245" stroke="url(#handleG)" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="140" cy="180" rx="55" ry="14" fill="none" stroke="url(#goldRim)" stroke-width="2" opacity="0.8"/>
+            <defs>
+              <linearGradient id="cupG" x1="85" y1="180" x2="195" y2="260" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4a2200"/>
+                <stop offset="40%" stop-color="#2d1200"/>
+                <stop offset="100%" stop-color="#1a0a00"/>
+              </linearGradient>
+              <linearGradient id="cupFront" x1="100" y1="185" x2="180" y2="254" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7a4520" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+              <linearGradient id="rimG" x1="85" y1="173" x2="195" y2="194" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#5a2d00"/>
+                <stop offset="50%" stop-color="#7a4520"/>
+                <stop offset="100%" stop-color="#3a1800"/>
+              </linearGradient>
+              <radialGradient id="coffeeG" cx="45%" cy="40%">
+                <stop offset="0%" stop-color="#3d1f00"/>
+                <stop offset="60%" stop-color="#1f0d00"/>
+                <stop offset="100%" stop-color="#0d0600"/>
+              </radialGradient>
+              <linearGradient id="saucerG" x1="50" y1="270" x2="230" y2="270" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2d1200"/>
+                <stop offset="30%" stop-color="#5a2d00"/>
+                <stop offset="70%" stop-color="#4a2200"/>
+                <stop offset="100%" stop-color="#1a0a00"/>
+              </linearGradient>
+              <linearGradient id="handleG" x1="192" y1="205" x2="225" y2="248" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9973a"/>
+                <stop offset="100%" stop-color="#7a4520"/>
+              </linearGradient>
+              <linearGradient id="goldRim" x1="85" y1="180" x2="195" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c9973a" stop-opacity="0"/>
+                <stop offset="30%" stop-color="#c9973a"/>
+                <stop offset="70%" stop-color="#e8c060"/>
+                <stop offset="100%" stop-color="#c9973a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Text Content Overlay -->
+      <div class="auth-left-content">
+        <a href="index.html" class="auth-logo-text">Noir Brew</a>
+        <h2 class="auth-left-title">Join the<br><em>Inner Circle</em></h2>
+        <p class="auth-left-sub">Exclusive member perks, early access to new menus, and a complimentary drink on your birthday.</p>
+        <div class="auth-perks">
+          <div class="auth-perk">Free birthday drink every year</div>
+          <div class="auth-perk">Early access to seasonal menus</div>
+          <div class="auth-perk">Exclusive member-only promotions</div>
+          <div class="auth-perk">The Noir Pass subscription access</div>
+          <div class="auth-perk">Priority reservation booking</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Sign Up Form -->
+    <div class="auth-right">
+      <div class="auth-form-wrap">
+        <h1 class="auth-title">Create your<br><em>Account</em></h1>
+        <p class="auth-sub">Already a member? <a href="signin.html">Sign in here</a></p>
+
+        <button class="social-btn">
+          <span>G</span> Continue with Google
+        </button>
+        <button class="social-btn">
+          <span>f</span> Continue with Facebook
+        </button>
+
+        <div class="auth-divider">
+          <span>or sign up with email</span>
+        </div>
+
+        <form action="#" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="su-fname">First Name</label>
+              <input class="form-control" type="text" id="su-fname" placeholder="Aisha" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="su-lname">Last Name</label>
+              <input class="form-control" type="text" id="su-lname" placeholder="Noor" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="su-email">Email Address</label>
+            <input class="form-control" type="email" id="su-email" placeholder="hello@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="su-phone">Phone Number</label>
+            <input class="form-control" type="tel" id="su-phone" placeholder="+60 12-345 6789" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="su-pass">Password</label>
+            <input class="form-control" type="password" id="su-pass" placeholder="Min. 8 characters" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="su-dob">Date of Birth <span style="color:var(--text-dim)">(for birthday perk)</span></label>
+            <input class="form-control" type="date" id="su-dob" />
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="su-terms" required />
+            <label for="su-terms">I agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</label>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="su-marketing" />
+            <label for="su-marketing">Send me exclusive offers, new menu updates and Noir Brew news.</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Inline JS -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('mobile-open');
+    });
+  </script>
+</body>
+</html>

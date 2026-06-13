@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reviews — Noir Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+    .review-card{
+      background:var(--card-bg);border:1px solid var(--border-gold);
+      border-radius:var(--radius-sm);padding:2rem;
+      transition:all var(--transition);
+      display:flex;flex-direction:column;
+    }
+    .review-card:hover{transform:translateY(-6px);border-color:var(--border-gold-hover);box-shadow:0 24px 60px rgba(0,0,0,0.4);}
+    .review-card.featured{
+      border-color:var(--gold);
+      background:linear-gradient(135deg,rgba(45,18,0,0.9),rgba(13,6,0,0.97));
+    }
+    .review-card.featured .review-quote{color:rgba(245,230,200,0.75);}
+    .review-platform{font-size:0.68rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:0.75rem;}
+    .review-quote{
+      font-family:'Cormorant Garamond',serif;font-style:italic;
+      font-size:1.05rem;color:var(--text-muted);line-height:1.8;
+      flex:1;margin:0.75rem 0 1.5rem;
+    }
+    .review-author{display:flex;align-items:center;gap:0.85rem;margin-top:auto;}
+    .review-avatar{
+      width:42px;height:42px;border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),var(--copper));
+      display:flex;align-items:center;justify-content:center;
+      font-size:0.85rem;font-weight:700;color:var(--deep-roast);flex-shrink:0;
+    }
+    .review-name{font-weight:600;font-size:0.9rem;color:var(--cream);}
+    .review-meta{font-size:0.75rem;color:var(--text-dim);}
+    .rating-summary{
+      display:grid;grid-template-columns:auto 1fr;gap:4rem;align-items:center;
+      background:var(--card-bg);border:1px solid var(--border-gold);
+      border-radius:var(--radius-sm);padding:3rem;margin-bottom:4rem;
+    }
+    .rating-big{text-align:center;}
+    .rating-num{
+      font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;
+      color:var(--gold);line-height:1;
+    }
+    .rating-stars{font-size:1.5rem;color:var(--gold);letter-spacing:2px;margin:0.5rem 0;}
+    .rating-count{font-size:0.8rem;color:var(--text-dim);letter-spacing:0.1em;}
+    .rating-bars{display:flex;flex-direction:column;gap:0.75rem;}
+    .rating-bar-row{display:flex;align-items:center;gap:1rem;}
+    .rating-bar-label{font-size:0.8rem;color:var(--text-muted);width:3rem;flex-shrink:0;}
+    .rating-bar-track{flex:1;height:6px;background:rgba(201,151,58,0.12);border-radius:3px;overflow:hidden;}
+    .rating-bar-fill{height:100%;background:var(--gold);border-radius:3px;transition:width 1s ease;}
+    .rating-bar-count{font-size:0.78rem;color:var(--text-dim);width:2.5rem;text-align:right;flex-shrink:0;}
+    @media(max-width:900px){
+      .review-grid{grid-template-columns:1fr 1fr;}
+      .rating-summary{grid-template-columns:1fr;gap:2rem;}
+    }
+    @media(max-width:600px){.review-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Noir Brew</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="promotions.html">Specials</a></li>
+      <li><a href="testimonials.html" class="active">Reviews</a></li>
+      <li><a href="contact.html">Visit Us</a></li>
+    </ul>
+    <div class="nav-right"><a href="signin.html" class="nav-signin-btn">Sign In</a><a href="signup.html" class="nav-cta">Sign Up</a></div>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Reviews</span></div>
+      <div class="eyebrow">Guest Stories</div>
+      <h1 class="section-title">What Our Guests <em>Say</em></h1>
+      <p class="section-subtitle">Over 2,400 reviews. Every cup, a memory.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <!-- Rating Summary -->
+    <div class="rating-summary">
+      <div class="rating-big">
+        <div class="rating-num">4.9</div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">Based on 2,416 reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">5 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:92%"></div></div>
+          <span class="rating-bar-count">2,223</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">4 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:6%"></div></div>
+          <span class="rating-bar-count">145</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">3 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:1.5%"></div></div>
+          <span class="rating-bar-count">36</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">2 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:0.5%"></div></div>
+          <span class="rating-bar-count">8</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">1 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:0.2%"></div></div>
+          <span class="rating-bar-count">4</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Cards -->
+    <div class="review-grid">
+      <div class="review-card featured">
+        <div class="review-platform">Google · Bangsar</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-quote">"Noir Brew has completely ruined every other café for me. The pour-over flight is a spiritual experience — I come back every Saturday without fail. Best coffee in KL, full stop."</p>
+        <div class="review-author">
+          <div class="review-avatar">AN</div>
+          <div><div class="review-name">Aisha Noor</div><div class="review-meta">Regular · March 2026</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-platform">Google · KL Sentral</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-quote">"The ambience, the music, the coffee — everything is considered. This is what a café should feel like. My team holds every creative brief here now."</p>
+        <div class="review-author">
+          <div class="review-avatar">RK</div>
+          <div><div class="review-name">Rafiq Khalid</div><div class="review-meta">Creative Director · Feb 2026</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-platform">TripAdvisor</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-quote">"I've visited specialty cafés in Tokyo, Melbourne, and Copenhagen. Noir Brew stands with the best of them. The Midnight Reserve is extraordinary."</p>
+        <div class="review-author">
+          <div class="review-avatar">LC</div>
+          <div><div class="review-name">Linh Chen</div><div class="review-meta">Coffee Blogger · Jan 2026</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-platform">Google · TTDI</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-quote">"The Oat Honey Latte changed my morning routine forever. I drive from Petaling Jaya three times a week just for this drink. No regrets."</p>
+        <div class="review-author">
+          <div class="review-avatar">SM</div>
+          <div><div class="review-name">Siti Mariam</div><div class="review-meta">Regular · April 2026</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-platform">Instagram</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-quote">"Attended the Barista Masterclass and it was worth every ringgit. Jess is a phenomenal teacher. I now dial my espresso at home like a pro."</p>
+        <div class="review-author">
+          <div class="review-avatar">TJ</div>
+          <div><div class="review-name">Thomas Jaya</div><div class="review-meta">Masterclass Attendee · May 2026</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-platform">Google · Bangsar</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-quote">"I hosted my team's product launch here. The private space was stunning, the catering was faultless, and the cold brew kept everyone sharp all day."</p>
+        <div class="review-author">
+          <div class="review-avatar">NF</div>
+          <div><div class="review-name">Nur Farah</div><div class="review-meta">Corporate Client · March 2026</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-platform">Zomato</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-quote">"The grain aesthetic, the jazz, the darkness of the interior — it all comes together perfectly. A café that takes itself seriously without taking itself too seriously."</p>
+        <div class="review-author">
+          <div class="review-avatar">AW</div>
+          <div><div class="review-name">Ahmad Wira</div><div class="review-meta">Food Critic · Jan 2026</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-platform">Google · TTDI</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-quote">"The Yemen Haraaz pour-over was unlike anything I've ever tasted. Winey, complex, and completely unique. My coffee education began properly here."</p>
+        <div class="review-author">
+          <div class="review-avatar">PP</div>
+          <div><div class="review-name">Priya Pillai</div><div class="review-meta">Coffee Enthusiast · Feb 2026</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-platform">TripAdvisor</div>
+        <div class="stars">★★★★★</div>
+        <p class="review-quote">"As someone who visits specialty cafés globally, Noir Brew is top 5 in Southeast Asia. The execution is consistent across all three locations — rare and remarkable."</p>
+        <div class="review-author">
+          <div class="review-avatar">KT</div>
+          <div><div class="review-name">Kevin Tan</div><div class="review-meta">International Visitor · May 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><a href="index.html" class="footer-brand-logo">Noir Brew</a><p class="footer-tagline">Crafted with intention since 2014.</p></div>
+      <div><div class="footer-col-title">Explore</div><ul class="footer-links"><li><a href="menu.html">Menu</a></li><li><a href="about.html">Our Story</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><div class="footer-col-title">Info</div><ul class="footer-links"><li><a href="promotions.html">Promotions</a></li><li><a href="careers.html">Careers</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+      <div><div class="footer-col-title">Hours</div><div class="footer-hours">Mon–Fri: 7am–9pm<br>Sat: 8am–10pm<br>Sun: 9am–7pm</div></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Noir Brew Sdn Bhd.</div>
+      <div class="footer-socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
+    </div>
+  </footer>
+  <script>
+    const navbar=document.getElementById('navbar');
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60));
+    document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+  </script>
+</body>
+</html>
